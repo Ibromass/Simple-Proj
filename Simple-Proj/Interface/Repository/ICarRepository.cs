@@ -8,7 +8,7 @@ namespace Simple_Proj.Interface.Repository
        
             Task<IEnumerable<Car>> GetAllAsync();
             Task<Car?> GetByIdAsync(Guid id);
-            Task AddAsync(Car car);
+            Task<Car> AddAsync(Car car);
             Task<Car> UpdateAsync(Guid id, Car updated);
             Task DeleteAsync(Car car);
             Task SaveChangesAsync();

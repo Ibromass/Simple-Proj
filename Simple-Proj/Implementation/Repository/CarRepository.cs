@@ -27,9 +27,11 @@ namespace Simple_Proj.Implementation.Repository
             .FirstOrDefaultAsync(c => c.Id == id);
         }
        
-        public async Task AddAsync(Car car)
+        public async Task<Car> AddAsync(Car car)
         {
-            await _context.Cars.AddAsync(car);
+            _context.Cars.AddAsync(car);
+            await _context.SaveChangesAsync();
+            return car;
         }
 
         public async Task<Car> UpdateAsync(Guid id, Car updated)
@@ -46,8 +48,12 @@ namespace Simple_Proj.Implementation.Repository
         }
         public async Task DeleteAsync(Car car)
         {
-            _context.Cars.Remove(car);
-            await Task.CompletedTask;
+            var existing = await _context.Cars.FindAsync(car.Id);
+            if (existing != null)
+            {
+                _context.Cars.Remove(existing);
+                await _context.SaveChangesAsync();
+            }
         }
 
         public async Task SaveChangesAsync()

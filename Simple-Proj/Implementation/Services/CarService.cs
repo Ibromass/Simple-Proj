@@ -23,7 +23,7 @@ namespace Simple_Proj.Implementation.Services
                 Brand = dto.Brand,
                 Model = dto.Model,
                 PlateNumber = dto.PlateNumber,
-                Id = dto.Id,
+                
                
             };
 

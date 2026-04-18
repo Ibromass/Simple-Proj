@@ -57,7 +57,11 @@ namespace Simple_Proj.Controllers
             if (car == null)
                 return NotFound(new { message = $"Car with ID {id} not found." });
 
-            return Ok(car);
+            return Ok(new
+            {
+                message = "Car updated successfully",
+                data = car
+            });
         }
         
 
@@ -69,7 +73,7 @@ namespace Simple_Proj.Controllers
             if (!result)
                 return NotFound(new { message = $"Car with ID {id} not found." });
 
-            return Ok(new { message = "Car has been deactivated successfully." });
+            return Ok(new { message = "Car has been deleted successfully." });
         }
     }
 }
